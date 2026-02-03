@@ -1,0 +1,277 @@
+:root {
+  /* Light theme colors */
+  --bg-primary: #ffffff;
+  --bg-secondary: #f8f9fa;
+  --bg-tertiary: #e9ecef;
+  
+  --text-primary: #212529;
+  --text-secondary: #6c757d;
+  --text-tertiary: #adb5bd;
+  
+  --border-color: #dee2e6;
+  --border-color-hover: #ced4da;
+  
+  --input-bg: #ffffff;
+  --input-border: #ced4da;
+  --input-focus: #86b7fe;
+  
+  --btn-primary-bg: #0d6efd;
+  --btn-primary-hover: #0b5ed7;
+  --btn-primary-text: #ffffff;
+  
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.07);
+  --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+  
+  --border-radius: 8px;
+  --border-radius-lg: 12px;
+}
+
+.profile-container {
+  min-height: 100vh;
+  background-color: var(--bg-secondary);
+  padding: 20px;
+  padding-top: 30px;
+}
+
+/* Profile Card */
+.profile-card {
+  max-width: 600px;
+  margin: 0 auto 40px;
+  background-color: var(--bg-primary);
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow-lg);
+  padding: 30px;
+  border: 2px solid var(--border-color);
+}
+
+.profile-header {
+  display: flex;
+  gap: 24px;
+  margin-bottom: 30px;
+  align-items: flex-start;
+}
+
+/* Profile Image */
+.profile-image {
+  flex-shrink: 0;
+  width: 120px;
+  height: 120px;
+  background-color: var(--bg-tertiary);
+  border-radius: 50%;
+  border: 3px solid var(--btn-primary-bg);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.profile-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Business Info */
+.business-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.business-name-input,
+.address-input {
+  padding: 12px 16px;
+  border: 2px solid var(--input-border);
+  border-radius: var(--border-radius);
+  font-size: 15px;
+  color: var(--text-primary);
+  background-color: var(--bg-secondary);
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.business-name-input:focus,
+.address-input:focus {
+  outline: none;
+  border-color: var(--btn-primary-bg);
+  box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.1);
+}
+
+.business-name-input {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+/* Stats Section */
+.stats-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  padding-top: 20px;
+  border-top: 2px solid var(--border-color);
+}
+
+.stat-item {
+  text-align: center;
+}
+
+.stat-label {
+  font-size: 14px;
+  color: var(--text-secondary);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+}
+
+.stat-value {
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--btn-primary-bg);
+}
+
+/* Videos Section */
+.videos-section {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.videos-title {
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+/* Videos Grid */
+.videos-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.video-card {
+  aspect-ratio: 1;
+  background-color: var(--bg-primary);
+  border-radius: var(--border-radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+}
+
+.video-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.video-placeholder {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, var(--btn-primary-bg) 0%, #0b5ed7 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.video-text {
+  color: var(--bg-primary);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .profile-container {
+    padding: 16px;
+    padding-top: 20px;
+  }
+
+  .profile-card {
+    padding: 20px;
+    margin-bottom: 30px;
+  }
+
+  .profile-header {
+    gap: 16px;
+  }
+
+  .profile-image {
+    width: 100px;
+    height: 100px;
+    border-width: 2px;
+  }
+
+  .videos-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .stat-value {
+    font-size: 28px;
+  }
+
+  .videos-title {
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .profile-container {
+    padding: 12px;
+    padding-top: 16px;
+  }
+
+  .profile-card {
+    padding: 16px;
+    margin-bottom: 24px;
+  }
+
+  .profile-header {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 16px;
+  }
+
+  .profile-image {
+    width: 90px;
+    height: 90px;
+  }
+
+  .business-info {
+    width: 100%;
+  }
+
+  .business-name-input,
+  .address-input {
+    font-size: 14px;
+    padding: 10px 12px;
+  }
+
+  .business-name-input {
+    font-size: 16px;
+  }
+
+  .videos-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .stat-value {
+    font-size: 24px;
+  }
+
+  .videos-title {
+    font-size: 18px;
+    margin-bottom: 16px;
+  }
+
+  .video-placeholder {
+    font-size: 16px;
+  }
+}
