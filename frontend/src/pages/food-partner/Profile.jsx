@@ -65,6 +65,24 @@ const Profile = () => {
     }
   };
 
+  const handleDeleteFood = async (foodId) => {
+    if (!window.confirm('Are you sure you want to delete this food item? This action cannot be undone.')) {
+      return;
+    }
+
+    try {
+      await axios.delete(`http://localhost:3000/api/food/${foodId}`, {
+        withCredentials: true
+      });
+      // Remove the deleted food from state
+      setFoodItems(foodItems.filter(food => food.id !== foodId));
+      alert('Food item deleted successfully!');
+    } catch (error) {
+      console.error('Error deleting food:', error);
+      alert('Failed to delete food item. Please try again.');
+    }
+  };
+
   if (loading) {
     return (
       <div className="profile-container">
@@ -190,6 +208,14 @@ const Profile = () => {
                   controls
                   style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                 />
+                {isOwnProfile && (
+                  <button 
+                    className="delete-video-btn"
+                    onClick={() => handleDeleteFood(item.id)}
+                  >
+                    Delete
+                  </button>
+                )}
               </div>
             ))}
           </div>

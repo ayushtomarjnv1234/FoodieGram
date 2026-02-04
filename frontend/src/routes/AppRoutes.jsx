@@ -10,6 +10,7 @@ import Home from '../pages/general/home';
 import CreateFood from '../pages/food-partner/CreateFood';
 import Profile from '../pages/food-partner/profile';
 import Saved from '../pages/general/Saved';
+import FoodDetail from '../pages/general/FoodDetail';
 
 const AppRoutes = () => {
   return (
@@ -25,6 +26,7 @@ const AppRoutes = () => {
       <Route path="/create-food" element={<CreateFood/>} />
       <Route path="/food-partner/profile/:id" element={<Profile/>} />
       <Route path="/saved" element={<Saved/>} />
+      <Route path="/food/:foodId" element={<FoodDetail/>} />
     </Routes>
   )
 }

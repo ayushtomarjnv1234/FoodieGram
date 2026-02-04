@@ -32,6 +32,7 @@
   background-color: var(--bg-secondary);
   padding: 20px;
   padding-top: 30px;
+  padding-bottom: 100px;
 }
 
 /* Profile Card */
@@ -136,6 +137,7 @@
 .videos-section {
   max-width: 900px;
   margin: 0 auto;
+  margin-bottom: 40px;
 }
 
 .videos-title {
@@ -161,11 +163,38 @@
   box-shadow: var(--shadow-md);
   transition: transform 0.3s ease, box-shadow 0.3s ease;
   cursor: pointer;
+  position: relative;
 }
 
 .video-card:hover {
   transform: translateY(-4px);
   box-shadow: var(--shadow-lg);
+}
+
+.delete-video-btn {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  padding: 8px 16px;
+  background-color: #dc3545;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+  z-index: 10;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.delete-video-btn:hover {
+  background-color: #c82333;
+  transform: scale(1.05);
+}
+
+.delete-video-btn:active {
+  transform: scale(0.95);
 }
 
 .video-placeholder {

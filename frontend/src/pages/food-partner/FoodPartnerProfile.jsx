@@ -53,6 +53,28 @@ const FoodPartnerProfile = () => {
     }
   };
 
+  const handleDeleteFood = async (foodId) => {
+    if (!window.confirm('Are you sure you want to delete this food item? This action cannot be undone.')) {
+      return;
+    }
+
+    try {
+      console.log('Attempting to delete food with ID:', foodId);
+      const response = await axios.delete(`http://localhost:3000/api/food/${foodId}`, {
+        withCredentials: true
+      });
+      console.log('Delete response:', response.data);
+      // Remove the deleted food from state
+      setFoods(foods.filter(food => food.id !== foodId));
+      alert('Food item deleted successfully!');
+    } catch (error) {
+      console.error('Error deleting food:', error);
+      console.error('Error response:', error.response?.data);
+      console.error('Error status:', error.response?.status);
+      alert(`Failed to delete food item: ${error.response?.data?.message || error.message}`);
+    }
+  };
+
   if (loading) {
     return <div className="profile-container"><div className="loading">Loading...</div></div>;
   }
@@ -101,6 +123,14 @@ const FoodPartnerProfile = () => {
                     <div className="liked-info">
                       <h4>{food.name}</h4>
                       <p>{food.description.substring(0, 50)}...</p>
+                      {isOwnProfile && (
+                        <button 
+                          className="delete-food-btn"
+                          onClick={() => handleDeleteFood(food.id)}
+                        >
+                          Delete
+                        </button>
+                      )}
                     </div>
                   </div>
                 ))}

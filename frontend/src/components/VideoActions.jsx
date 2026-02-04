@@ -2,9 +2,10 @@ import React, { useState } from 'react';
 import axios from 'axios';
 import '../styles/video-actions.css';
 
-const VideoActions = ({ foodId, initialLikes = 0, initialSaves = 0 }) => {
+const VideoActions = ({ foodId, initialLikes = 0, initialSaves = 0, initialComments = 0, onCommentClick }) => {
   const [likes, setLikes] = useState(initialLikes);
   const [saves, setSaves] = useState(initialSaves);
+  const [comments, setComments] = useState(initialComments);
   const [liked, setLiked] = useState(false);
   const [saved, setSaved] = useState(false);
 
@@ -60,11 +61,11 @@ const VideoActions = ({ foodId, initialLikes = 0, initialSaves = 0 }) => {
         <span className="action-count">{saves}</span>
       </div>
 
-      <div className="action-button">
+      <div className="action-button" onClick={onCommentClick}>
         <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
           <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
         </svg>
-        <span className="action-count">45</span>
+        <span className="action-count">{comments}</span>
       </div>
     </div>
   );

@@ -28,6 +28,12 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  cursor: pointer;
+  transition: opacity 0.3s ease;
+}
+
+.reel-card:hover {
+  opacity: 0.95;
 }
 
 .reel-video {

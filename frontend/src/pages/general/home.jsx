@@ -90,6 +90,14 @@ const Home = () => {
     navigate(`/food-partner/profile/${foodPartnerId}`);
   };
 
+  const handleProfileClick = () => {
+    if (isPartnerLoggedIn) {
+      navigate('/food-partner/profile-me');
+    } else {
+      navigate('/user/profile');
+    }
+  };
+
   if (loading) {
     return <div className="home-container">Loading...</div>;
   }
@@ -125,7 +133,7 @@ const Home = () => {
       )}
       <div className="reels-feed">
         {foodItems.map((food, index) => (
-          <div key={food.id} className="reel-card">
+          <div key={food.id} className="reel-card" onClick={() => navigate(`/food/${food.id}`)}>
             <video
               ref={(el) => (videoRefs.current[index] = el)}
               className="reel-video"
@@ -143,7 +151,10 @@ const Home = () => {
                 <h3>{food.name}</h3>
                 <p>{food.description}</p>
               </div>
-              <button className="visit-store-btn" onClick={() => handleVisitStore(food.foodPartnerId)}>
+              <button className="visit-store-btn" onClick={(e) => {
+                e.stopPropagation();
+                handleVisitStore(food.foodPartnerId);
+              }}>
                 Visit Store
               </button>
             </div>
@@ -158,13 +169,15 @@ const Home = () => {
           </svg>
           <span>Home</span>
         </div>
-        <div className="nav-item" onClick={() => navigate('/saved')}>
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-            <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
-          </svg>
-          <span>Saved</span>
-        </div>
-        <div className="nav-item" onClick={() => navigate('/user/profile')}>
+        {!isPartnerLoggedIn && (
+          <div className="nav-item" onClick={() => navigate('/saved')}>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
+            </svg>
+            <span>Saved</span>
+          </div>
+        )}
+        <div className="nav-item" onClick={handleProfileClick}>
           <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
             <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
           </svg>
