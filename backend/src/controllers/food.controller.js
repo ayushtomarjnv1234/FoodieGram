@@ -4,6 +4,7 @@ const storageService = require('../services/storage.service');
 const { v4: uuidv4 } = require('uuid');
 const likeModel = require('../models/like.model');
 const saveModel = require('../models/save.model');
+const commentModel = require('../models/comment.model');
 
 async function createFoodItem(req, res) {
     
@@ -139,4 +140,48 @@ async function getSavedItems(req, res) {
     }
 }
 
-module.exports = { createFoodItem, getFoodItems, likeFoodItem, saveFoodItem, getSavedItems };
+async function deleteFoodItem(req, res) {
+    try {
+        const { foodId } = req.params;
+        const foodPartnerId = req.foodPartner.id;
+
+        // Find the food item
+        const food = await foodModel.findByPk(foodId);
+
+        if (!food) {
+            return res.status(404).json({ message: "Food item not found" });
+        }
+
+        // Verify the food item belongs to the logged-in food partner
+        if (food.foodPartnerId !== foodPartnerId) {
+            return res.status(403).json({ message: "Unauthorized to delete this food item" });
+        }
+
+        // Delete related comments, likes and saves
+        await commentModel.destroy({
+            where: { foodId: foodId }
+        });
+
+        await likeModel.destroy({
+            where: { foodId: foodId }
+        });
+
+        await saveModel.destroy({
+            where: { foodId: foodId }
+        });
+
+        // Delete the food item
+        await foodModel.destroy({
+            where: { id: foodId }
+        });
+
+        res.status(200).json({
+            message: "Food item deleted successfully"
+        });
+    } catch (error) {
+        console.error('Error deleting food item:', error);
+        res.status(500).json({ message: 'Error deleting food item' });
+    }
+}
+
+module.exports = { createFoodItem, getFoodItems, likeFoodItem, saveFoodItem, getSavedItems, deleteFoodItem };

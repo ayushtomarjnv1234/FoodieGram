@@ -339,12 +339,6 @@
     right: 15px;
   }
 }
-  border: none;
-  border-radius: 8px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.3s;
-}
 
 .back-btn:hover {
   transform: translateY(-2px);

@@ -15,6 +15,9 @@ router.get('/', foodController.getFoodItems);
 /* GET /api/food/saved - Get user's saved items */
 router.get('/saved', authMiddleware.authUserMiddleware, foodController.getSavedItems);
 
+/* DELETE /api/food/:foodId - Delete a food item [protected] */
+router.delete('/:foodId', authMiddleware.authFoodPartnerMiddleware, foodController.deleteFoodItem);
+
 router.post('/like', authMiddleware.authUserMiddleware, foodController.likeFoodItem);
 
 router.post('/save', authMiddleware.authUserMiddleware, foodController.saveFoodItem);
