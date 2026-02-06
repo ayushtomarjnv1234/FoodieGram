@@ -102,17 +102,6 @@ const Home = () => {
     return <div className="home-container">Loading...</div>;
   }
 
-  if (foodItems.length === 0) {
-    return (
-      <div className="home-container">
-        <div className="empty-state">
-          <h2>No food items available</h2>
-          <p>Please check back later!</p>
-        </div>
-      </div>
-    );
-  }
-
   return (
     <div className="home-container">
       {authChecked && !isUserLoggedIn && !isPartnerLoggedIn && (
@@ -132,7 +121,13 @@ const Home = () => {
         </div>
       )}
       <div className="reels-feed">
-        {foodItems.map((food, index) => (
+        {foodItems.length === 0 ? (
+          <div className="empty-state">
+            <h2>No food items available</h2>
+            <p>Please check back later!</p>
+          </div>
+        ) : (
+          foodItems.map((food, index) => (
           <div key={food.id} className="reel-card" onClick={() => navigate(`/food/${food.id}`)}>
             <video
               ref={(el) => (videoRefs.current[index] = el)}
@@ -159,7 +154,8 @@ const Home = () => {
               </button>
             </div>
           </div>
-        ))}
+        ))
+        )}
       </div>
 
       <nav className="bottom-nav">
